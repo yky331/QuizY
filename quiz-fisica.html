@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pratique Física Aplicada com questões comentadas e figuras dos enunciados.">
+  <title>Física Aplicada | Questionários Interativos</title>
+  <link rel="stylesheet" href="quiz.css">
+  <script src="questoes_fisica.js" defer></script>
+  <script src="quiz.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <nav class="quiz-nav" aria-label="Navegação do questionário">
+      <a class="back" href="index.html">← Todos os questionários</a>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">Questionário interativo</p>
+      <h1>Física Aplicada</h1>
+      <p>Pratique por tema e confira a resolução depois de responder.</p>
+    </header>
+
+    <form class="setup" id="setup">
+      <div class="field">
+        <label for="topic">Tema</label>
+        <select id="topic"><option value="">Todos os temas</option></select>
+      </div>
+      <div class="field quantity">
+        <label for="limit">Número de questões</label>
+        <input id="limit" type="number" min="1" step="1" required>
+      </div>
+      <div class="checks">
+        <label><input id="shuffle-questions" type="checkbox"> Embaralhar questões</label>
+        <label><input id="shuffle-options" type="checkbox"> Embaralhar alternativas</label>
+      </div>
+      <button class="primary" type="submit">Iniciar treino</button>
+    </form>
+
+    <section class="dashboard" aria-label="Progresso">
+      <div class="progress-row">
+        <label id="progress-label" for="progress">0 respondidas</label>
+        <span id="score" role="status"></span>
+      </div>
+      <progress id="progress" max="1" value="0"></progress>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar questões">
+          <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+          <button type="button" data-filter="pending" aria-pressed="false">Pendentes</button>
+          <button type="button" data-filter="wrong" aria-pressed="false">Erros</button>
+        </div>
+        <button type="button" id="reset">Reiniciar treino</button>
+      </div>
+    </section>
+
+    <div id="questions" aria-label="Questões"></div>
+    <p id="empty" class="empty" hidden></p>
+    <section class="result" id="result" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading">Treino concluído</h2>
+      <p id="result-text"></p>
+    </section>
+    <noscript><p class="empty">Ative o JavaScript para responder às questões.</p></noscript>
+  </main>
+</body>
+</html>
